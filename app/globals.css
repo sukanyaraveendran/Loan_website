@@ -1,26 +1,86 @@
 @import "tailwindcss";
+@import "../styles/theme.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-red-950: #7f1d1d;
+  --brand-red-900: #991b1b;
+  --brand-red-800: #b91c1c;
+  --brand-red-700: #dc2626;
+  --brand-gold: #b8860b;
+  --brand-gold-bright: #e8b923;
+  --brand-ink: #1c1917;
+  --brand-muted: #78716c;
+  --brand-surface: #ffffff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-red-950: var(--brand-red-950);
+  --color-brand-red-900: var(--brand-red-900);
+  --color-brand-red-800: var(--brand-red-800);
+  --color-brand-red-700: var(--brand-red-700);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-bright: var(--brand-gold-bright);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-surface: var(--brand-surface);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--brand-surface);
+  color: var(--brand-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+:root {
+  --pattern-grid: url("/pattern-grid.svg");
+  --pattern-dots: url("/pattern-dots.svg");
+}
+
+@keyframes float-slow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -8px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: drift 12s ease-in-out infinite;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-red-700);
+  outline-offset: 2px;
 }
